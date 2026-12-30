@@ -1,0 +1,13 @@
+name: Build WinLocker
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: cl /EHsc /O2 main.cpp user32.lib gdi32.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pitbull-lock-exe
+          path: main.exe
